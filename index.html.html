@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chauconin Eat’s</title>
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--soft:#f2f2f2;--line:#e6e6e6;--g:#06c167;--gd:#2f9a5a;--dark:#111512;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e110f;--ink:#f3f5f3;--mute:#a0a8a2;--soft:#1b201d;--line:#2a312c;--dark:#1b201d}}
+:root[data-theme="dark"]{--bg:#0e110f;--ink:#f3f5f3;--mute:#a0a8a2;--soft:#1b201d;--line:#2a312c;--dark:#1b201d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 20px 0;border-bottom:1px solid var(--line);overflow:hidden;height:92px}
+.logo{font-size:30px;font-weight:800;letter-spacing:-.05em;padding-bottom:8px}.logo i{color:var(--g);font-style:normal}
+.hd svg{height:86px;width:86px;flex:none}
+.tag{color:var(--gd);font-weight:700;font-size:18px;margin:-2px 0 0}
+main{padding:0 20px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:16px 0 0;border-bottom:1px solid var(--line);margin:0 -20px 0;padding-inline:20px}
+.hero h1{font-size:clamp(40px,13vw,58px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:10px 0}
+.hero p{color:var(--mute);font-weight:600;margin:0 0 18px;max-width:250px}
+.hero svg{width:44%;max-width:210px;flex:none}
+.pill{background:var(--dark);color:#fff;border:0;border-radius:999px;padding:16px 22px;font-weight:700;margin-bottom:26px}
+.lab{color:var(--gd);font-weight:800;letter-spacing:.14em;font-size:13px;margin:26px 0 8px;text-transform:uppercase}
+.sub{color:var(--mute);margin:0 0 16px}
+h2{font-size:clamp(30px,9vw,40px);letter-spacing:-.05em;font-weight:800;margin:0 0 6px;line-height:1.05}
+.sr{padding:14px 20px 0}
+.sr input{width:100%;border:0;background:var(--soft);color:var(--ink);border-radius:18px;padding:18px 20px;font:inherit;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:26px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:190px}
+.card .im{background:var(--soft);border-radius:18px;height:96px;display:grid;place-items:center;font-size:46px}
+.card b{font-size:19px;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.card small{color:var(--mute);font-size:14px}
+.card em{font-style:normal;color:var(--gd);font-weight:800;letter-spacing:.1em;font-size:12px;text-transform:uppercase;margin-top:auto}
+.card.k{background:var(--dark);color:#fff;border-color:var(--dark)}.card.k .im{background:#252b27}.card.k em{color:var(--g)}.card.k small{color:#bbb}
+.back{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:14px 22px;font-weight:700;margin:18px 0 6px}
+.row{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:20px;margin:8px 0}
+.row.sel{border-color:var(--g)}
+.inf{flex:1;min-width:0}.nm{font-weight:700;overflow-wrap:anywhere;line-height:1.2}.mt{color:var(--mute);font-size:13px;margin-top:2px}.pr{font-weight:800;margin-top:2px}
+.hb{border:0;background:none;font-size:22px;color:var(--line);padding:4px}.hb.on{color:#e5484d}
+.st{display:flex;align-items:center;gap:6px}
+.st button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.st .p{background:var(--g);border-color:var(--g);color:#06150d;font-weight:800}
+.st button:disabled{opacity:.3}.st b{min-width:20px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--mute);position:relative}
+nav button.on{color:var(--g)}
+nav svg,.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bd{position:absolute;top:-4px;left:calc(50% + 6px);background:var(--g);color:#06150d;border-radius:99px;font-size:11px;padding:1px 6px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:none;align-items:flex-end}.sheet.open{display:flex}
+.pane{background:var(--bg);width:100%;max-height:92%;border-radius:28px 28px 0 0;display:flex;flex-direction:column;padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:flex-start}
+.x{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px}
+.pb{overflow-y:auto;flex:1;margin:10px 0}
+.code{background:var(--dark);color:#fff;border-radius:22px;padding:20px;font:20px/1.8 ui-monospace,Menlo,monospace;display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.code pre{margin:0;font:inherit;white-space:pre-wrap}.code button{border:0;background:none;color:var(--g);align-self:flex-start}
+textarea{width:100%;height:180px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:20px;padding:16px;font:18px ui-monospace,Menlo,monospace}
+.btn{border-radius:18px;border:1.5px solid var(--line);background:var(--bg);padding:16px 20px;font-weight:800;font-size:17px}
+.btn.g{background:var(--g);border-color:var(--g);color:#06150d}.btn:disabled{opacity:.4}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}.acts .btn{flex:1}
+.tot{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin:8px 0}.tot b{font-size:34px;letter-spacing:-.04em}
+.note{color:var(--mute);font-size:14px;text-align:center;margin:8px 0 0}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--dark);color:#fff;padding:12px 18px;border-radius:99px;z-index:20;font-weight:700;display:none;max-width:90%;text-align:center}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="hd"><div><div class="logo">Chauconin <i>Eat’s</i></div></div><div id="mini"></div></div>
+<div class="sr" id="sr"><input type="search" id="q" placeholder="Un produit, une marque, un code" autocomplete="off"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const D=`
+#📰|Presse et divers
+72067|CARTE ANNIVERSAIRE|UNITE|1|1,00
+30267|JEU DE 54 CARTES|UNITE|1|0,71
+71143|ICI PARIS|UNITE|1|1,70
+71518|VSD|UNITE|1|5,80
+71416|TELE 7 JEUX|UNITE|1|3,50
+71449|TELE LOISIRS|UNITE|1|1,80
+71451|TELE POCHE|UNITE|1|1,50
+71473|TELE STAR JEUX|UNITE|1|3,70
+71484|TELE Z|UNITE|1|0,90
+71039|AUTO PLUS|UNITE|1|2,30
+71336|MOTO REVUE|UNITE|1|5,90
+#🍽️|Plats chauds
+50527|Poulet entier pommes noisettes (VENDREDI)|UNITE|1|10,75
+50516|Pizza 4 fromages (MERCREDI)|UNITE|1|8,40
+50505|Pavé de saumon + pommes noisettes (LUNDI)|UNITE|1|6,70
+#🚬|Tabac
+61097|MARLBORO GOLD x20|X20|10|13,50
+61144|WINSTON CLASSIC 100’S x20|X20|10|13,00
+61086|MARLBORO ROUGE x20|X20|10|13,50
+61532|CAMEL A ROULER 30 G|BLAGUE 30 G|3|18,10
+61612|INTERVAL BLOND 30 G|BLAGUE 30 G|3|18,70
+61667|PALL MALL 30 GR|BLAGUE 30 G|3|18,00
+61714|WINSTON A TUBER POT 30 G|POT 30 G|3|18,10
+61645|MARLBORO A TUBER POT 30G|POT 30 G|3|18,10
+41693|PAPIER A CIGARETTE OCB REGULAR PREMIUM NOIR|x100|3|2,00
+31001|ALLUMETTES FLAM’UP PETITE BOITE|UNITE|2|0,32
+41512|BRIQUET ELECTRONIQUE BIC|UNITE|3|0,78
+41534|CLEAROMISEUR POUR CIGARETTE ELECTR.|UNITE|3|3,30
+41567|E-LIQUID 0 MG S/NICOT POMME|10 ML|3|4,70
+41591|E-LIQUID 11 MG NICOT POMME|10 ML|3|4,70
+41625|E-LIQUID 16 MG NICOT FRAISE|10 ML|3|4,70
+41636|E-LIQUID 16 MG NICOT MENTHE|10 ML|3|4,70
+41589|E-LIQUID 11 MG NICOT MENTHE|10 ML|3|4,70
+41545|E-LIQUID 0 MG S/NICOT FRAISE|10 ML|3|4,70
+41647|E-LIQUID 16 MG NICOT POMME|10 ML|3|4,70
+41603|E-LIQUID 11 MG S/NICOT FRAISE|10 ML|3|4,70
+41671|FILTRES A CIGARETTE OCB BIO SLIM 6 MM|x150|3|2,85
+41751|ADAPT USB POUR CIGARETTE ELECT|UNITE|1|3,97
+41523|CIGARETTE ELECTRONIQUE|UNITE|1|14,49
+72001|TIMBRE VERT|UNITE|10|1,52
+72012|TIMBRE VIOLET INTERNATIONAL|UNITE|10|2,25
+#🥚|Œufs
+20268|OEUFS MOYENS|X6|3|1,65
+#🥨|Apéritifs salés
+11218|CHIPS GRAND SACHET|200 G|2|1,19
+43008|CHIPS BARBECUE LAY’S|135 G|2|1,29
+10599|CACAHUETES SALEES|250 G|2|0,99
+#🍪|Biscuits et gâteaux
+10247|PETITS BEURRE LU|200 G|2|1,21
+10327|GATEAU MARBRE CHOCOLAT|300 G|2|2,09
+10338|MADELEINES LONG.OEUFS|220 G|2|1,45
+10269|BRIOCHE TRANCHE|500 G|2|1,65
+10282|COOKIES NOUG/CHOCO|200 G|3|1,39
+10395|SPECULOOS LOTUS|250 G|2|1,65
+44413|GRANOLA CHOCOLAT LAIT|200 G|1|1,59
+10373|PAINS AU CHOCOLAT|360 G|2|1,95
+57131|OREO BISCUITS FOURRES VANILLE 154 g|176 G|3|1,54
+10203|QUATRE-QUARTS|800 G|2|2,19
+#🍫|Confiserie
+10464|BONBONS MENTHE|150 G|6|1,95
+10475|TIRLIBIBI HARIBO|750 G|1|5,35
+10555|CHOCOLAT LAIT NOISETTES|100 G|3|1,30
+10497|BOUNTY BARRE|UNITE|6|0,60
+10522|CHOCOLAT LAIT|100 G|3|1,10
+10486|M&M’S|UNITE|6|0,43
+10533|CHOCOLAT CRUNCH|100 G|2|1,65
+10509|KITKAT BARRE|UNITE|6|0,56
+10544|CHOCOLAT NOIR 50%|100 G|3|0,96
+10511|LION BARRE|UNITE|6|0,47
+10431|TWIX BARRE|UNITE|6|0,46
+10429|MARS BARRE|UNITE|6|0,52
+10418|SNICKERS BARRE|UNITE|6|0,90
+10442|BONBONS ACIDULES|150 G|2|0,89
+10407|NUTS BARRE|UNITE|6|0,61
+43156|KINDER BUENO BARRE X2|43 G|6|0,82
+10453|BONBONS FRAISE HALAL (H)|200 G|2|2,19
+#🥫|Épicerie (suite)
+10101|LAIT CONCENTRE SUCRE TUBE REGILAIT|300 G|2|1,89
+10087|CONFITURE ABRICOTS|370 G|1|1,39
+45862|CEREALES TRESOR CHOCOLAT NOISETTES KELLOGG’S|410 G|2|2,99
+10021|CHICOREE 80 % CAFE 20 % SOLUBLE BOCAL|200 G|2|2,09
+43863|DOSETTES SENSEO CORSE|X40|2|6,45
+#🧂|Sauces et condiments
+10681|KETCHUP NATURE|560 G|2|1,29
+10839|VINAIGRE ALCOOL COLORE|1 L|1|0,59
+10679|HUILE OLIVE|1 L|2|6,69
+10783|SEL FIN IODE CEREBOS|500 G|1|0,65
+10602|DB CONCENTRE DE TOMATES TUBE|150 G|3|1,15
+10692|BOUILLON KUB OR MAGGI|128 G|2|1,35
+10726|MOUTARDE DIJON SQUEEZ|265 G|2|1,49
+11127|SAUCE BOLOGNAISE (AVEC PORC)|415 G|2|2,85
+10863|CORNICHON|330 G|2|1,35
+10737|OLIVES VERTES DENOYAUTEES TRAMIER|100 G|2|1,24
+10715|MAYO TOURNESOL LESIEUR TUBE|175 G|2|0,89
+10668|HUILE TOURNESOL|1 L|2|2,25
+#🍚|Sucre et farine
+10817|SUCRE EN MORCEAUX N° 4|1 KG|2|1,29
+44322|SUCRE VANILLE ALSA|12 SACHETS|2|2,65
+10624|FARINE DE BLE T55|1 KG|2|0,65
+44264|EDULCORANT BTE 300 COMPRIMES|UNITE|2|1,24
+10828|SUCRE POUDRE|1 KG|2|0,85
+#🥤|Sodas
+11424|COCA COLA 33 CL|33 CL|6|0,75
+11435|COCA COLA ZERO 33 CL|33 CL|6|0,99
+11457|SPRITE 33CL|33 CL|6|0,89
+11377|ICE TEA PECHE 33 CL|33 CL|6|0,70
+44218|ORANGINA 1,5 L|1,5 L|2|1,89
+11413|COCA COLA 1.25 L|1,25 L|3|1,49
+44229|PEPSI 33 CL|33 CL|6|0,65
+44231|SCHWEPPES AGRUME 33 CL|33 CL|6|0,85
+11366|OASIS TROPICAL 33 CL|33 CL|6|0,85
+11628|IFRI POMME VERTE|25 CL|6|0,91
+48422|IFRI CITRONNADE (H)|25 CL|6|0,91
+#🧃|Jus, eaux et sirop
+11548|JUS ORANGE|1 L|3|1,60
+11526|JUS MULTIVITAMINE|1 L|3|1,39
+11481|EAU GAZEUSE CRISTALINE|1,5 L|3|0,33
+11479|EAU DE SOURCE CRISTALINE|1,5 L|12|0,25
+11606|SIROP GRENADINE|75 CL|1|1,99
+#🥛|Lait et produits frais
+20042|LAIT UHT 1/2 ECREME|1 L|6|0,94
+45645|CANDY UP BRIQUE LAIT FRAISE X6|6 X 20 CL|2|3,21
+45133|TOASTINETTE CHEDDAR 10 TR|200 G|2|2,75
+20246|EMMENTAL RAPE|100 G|3|1,05
+45086|MASCARPONE|250 G|2|1,95
+45155|VACHE QUI RIT X12|192 G|2|2,49
+20213|CAMEMBERT 45% MG SS CELLO|250 G|2|1,55
+20029|BEURRE 1/2 SEL|250 G|2|2,55
+20018|BEURRE DOUX|250 G|2|2,55
+20257|CHEVRE LONG 45% MG|180 G|2|1,95
+45097|MOZZARELLA|125 G|3|0,99
+20109|CREME DESSERT VANILLE|4 x 125 G|2|0,95
+20075|LIEGEOIS CHOCOLAT|4 x 100 G|2|1,15
+20086|LIEGEOIS CAFE|4 x 100 G|2|1,15
+20199|RIZ AU LAIT VANILLE|4 x 115 G|2|1,45
+20064|CREME FRAICHE EPAISSE|20 CL|2|0,95
+45337|CREME UHT 30%|3 x 20 CL|2|3,69
+20144|YAOURT AROMATISE NOVA|4 x 125 G|2|0,90
+20097|CREME DESSERT CHOCOLAT|4 x 125 G|2|0,95
+45428|YAOURT A BOIRE VANILLE YOP|825 G|3|1,79
+20202|FROMAGE FRAIS 0% MG|4 x 100 G|2|1,07
+46115|FROMAGE FRAIS AIL ET FINES HERBES A TARTINER|150 G|3|1,35
+10954|COMPOTE DE POMME|4 x 100 G|2|0,99
+45452|PATE FEUILLETEE HERTA|230 G|2|1,85
+#🥫|Conserves de légumes et fruits
+11003|HARICOT BLANC NAT.|400 G|2|0,95
+43225|HARICOTS BLANCS A LA TOMATE|BTE 1/2|2|0,95
+11036|LENTILLES|400 G|2|0,79
+10919|CHAMPIGNONS EMINCES|400 G|2|1,49
+11082|PETIT POIS EXTRA FIN|400 G|2|0,99
+11207|TOMATES PELEES|390 G|2|0,59
+11014|HARICOT VERT EXTRA FIN|400 G|2|0,99
+10841|ANANAS AU SIROP TRANCHES|565 G|2|2,09
+11047|MAIS DOUX X 3|3 x 150 G|2|1,95
+#🍲|Plats cuisinés et poisson en conserve
+43338|COUSCOUS 9 LEG GARBIT 690G|690 G|2|2,53
+11093|RAVIOLI PUR BŒUF|800 G|1|2,55
+10896|CASSOULET|420 G|2|1,29
+11195|THON ENTIER ALBACORE NATUREL PETITE BOITE|132 G|2|1,69
+11184|THON ENTIER ALBACORE NATUREL GRANDE BOITE|200 G|2|2,09
+10908|CHAIR DE CRABE|105 G|2|2,62
+11116|SARDINES A L’HUILE|135 G|2|1,25
+50106|THON CASHER (K)|170 G|2|2,34
+10976|MAQUEREAUX AU NATUREL|176 G|2|1,78
+#🌶️|Épicerie salée et épices
+48251|CURRY|100 G|2|1,45
+10577|BOUILLON DE MOUTON (H)|80 G|2|1,17
+10566|BOUILLON DE BŒUF (H)|80 G|2|0,93
+10588|BOUILLON DE POULET (H)|80 G|2|0,93
+10761|RAZ EL HANOUT (H)|100 G|2|1,45
+48808|SAUCE BARBECUE (H)|500 ML|1|3,91
+48262|DAKANUTS|500 G|2|3,89
+48147|CANNELLE MOULUE|100 G|2|1,75
+48342|GINGEMBRE MOULU|100 G|2|1,45
+49016|CURCUMA|100 G|2|1,45
+48249|CUMIN|100 G|2|1,79
+48295|DURUM (8x30cm)|800 G|2|3,49
+10646|HARISSA TUBE|140 G|3|0,89
+48034|AIL POUDRE|100 G|2|1,89
+11058|NOUILLES AU BŒUF (H)|60 G|2|0,59
+11071|NOUILLES AU POULET (H)|60 G|2|0,59
+11069|NOUILLES AUX CREVETTES (H)|60 G|1|0,59
+11333|RAVIOLIS SAUCE ITALIENNE (H)|800 G|2|3,65
+48535|MECHOUIA PIQUANTE POT|350 G|2|4,69
+48648|PAPRIKA|100 G|2|1,43
+43431|BASILIC DUCROS|11 G|2|1,85
+10613|DATTES|500 G|2|2,80
+#🥖|Pain et biscottes
+10214|BISCOTTES 34 TR|300 G|2|0,95
+43921|PAIN DE MIE COMPLET LONG CONSERV|550 G|2|1,45
+44878|PAIN HAMBURGER X 6|330 G|3|0,97
+#🍝|Pâtes, riz, semoule et purée
+11309|COUSCOUS MOYEN FERRERO|500 G|2|1,39
+11264|PATES SPAGHETTI PANZANI|500 G|3|0,95
+43602|PATES COQUILLETTES|500 G|3|0,79
+43613|PATES MACARONI|500 G|3|0,79
+11231|PATES MACARONI PANZANI|500 G|2|0,99
+43692|SEMOULE DE BLE FINE PANZANI|500 G|2|1,15
+11242|PATES COQUILLETTES PANZANI|500 G|3|0,95
+11322|PATES TORTI PANZANI|500 G|2|0,89
+11297|RIZ PARFUME THAI TAUREAU AILE|500 G|2|2,49
+11275|PUREE MOUSLINE|4 x 130 G|2|2,45
+43679|RIZ BASMATI|500 G|2|1,39
+#☕|Petit déjeuner
+43737|CHOCOLAT POUDRE POT PLASTIQUE|450 G|2|2,85
+10019|CAFE NES NESCAFE|200 G|2|6,15
+43794|CEREALES MUESLI 3 BAIES JORDANS|550 G|2|3,95
+10156|PATE A TARTINER|200 G|2|1,99
+10189|THE ENGLISH BREAKFAST|1 BOITE|2|0,95
+10178|THE FRUITS ROUGE|1 BOITE|2|1,05
+10043|CAFE MOULU GRAND MERE|225 G|2|3,42
+10123|CEREALES MIEL POPS KELLOGS|330 G|2|2,59
+10032|RICORE|100 G|2|2,95
+10191|THE VERT MENTHE|1 BOITE|2|0,93
+10167|NUTELLA|400 G|2|3,69
+44344|FLOCONS D’AVOINE|500 G|2|0,85
+10054|CEREALES CHOCAPIC|430 G|2|2,99
+10065|CEREALES CORN FLAKES ORIGINAL|500 G|2|2,79
+10145|CEREALES MUESLI AUX FRUITS|500 G|2|2,27
+10076|CHOCOLAT EN POUDRE BANANIA|400 G|2|2,79
+10134|MIEL SQUEEZER|250 G|2|2,45
+43828|DOSETTES POUR SENSEO CLASSIQUE|X36|2|3,79
+#🥓|Charcuterie
+45166|BACON 10 TRANCHES|100 G|2|1,69
+20337|ROSETTE 10T|100 G|2|1,55
+45213|KNACKI HERTA ORIGINAL x6|210 G|2|2,85
+20279|BLANCS DE POULET 4 TRANCHES|160 G|2|1,55
+20315|LARDONS FUMES|200 G|2|1,89
+20281|JAMBON BLANC AC 4 TRANCHES|160 G|2|1,95
+20304|JAMBON SERRANO|100 G|2|1,79
+#🍗|Halal frais
+20359|SAUCISSON BŒUF VOLAILLE PIQUANT (H)|430 G|2|2,85
+48854|SAUCISSON BŒUF VOLAILLE AUX OLIVES (H)|430 G|1|2,85
+48045|ALLUMETTES DE POULET GOUT FUME (H)|200 G|2|3,69
+20372|POULET PACK ROTI (H)|ENV 1 KG|2|9,85
+48411|HOT DOG PUR BŒUF (4x75G) (H)|300 G|1|5,29
+48967|TENDERS SPICY FILETS DE POULET (H)|400 G|2|5,49
+48637|NUGGETS (x10) (H)|200 G|2|2,79
+20361|FEUILLES DE BRICK X10|170 G|2|0,99
+48193|CORDONS BLEU (x2) (H)|200 G|2|2,80
+49051|MERGUEZ PUR BŒUF PRECUITES|200 G|6|4,50
+49211|EMINCES POULET CUIT TIKKA|500 G|3|7,75
+#✡️|Casher frais et poisson
+49791|HOUMOUS CASHER (K)|250 G|2|3,13
+50094|TEHINA CASHER (K)|250 G|3|3,39
+49539|MORTADELLE DE POULET CASHER (K)|110 G|3|6,87
+49528|AUBERGINES SAUCE PIQUANTE A LA TURQUE CASHER (K)|250 G|2|3,39
+45508|BATONNETS DE SURIMI|200 G|2|1,55
+#🔌|Accessoires électriques
+30325|PILES LR06/AA|X4|1|1,69
+30028|AMPOULE LED E27 5W|UNITE|1|1,35
+30289|MULTIPRISE AVEC TERRE (TRIPLITE)|UNITE|1|1,69
+30369|BLOC 3 PRISES AVEC TERRE AVEC RALLONGE|UNITE|1|2,95
+40836|CABLE HDMI 1,5 M|UNITE|1|4,95
+40847|REVEIL MATIN ANALOGIQUE A PILES|UNITE|1|4,99
+30314|PILES LR03/AAA|X4|1|1,69
+30416|SECHOIR A LINGE RADIATEUR|UNITE|1|4,65
+30462|TELECOMMANDE UNIVERSELLE|UNITE|1|6,99
+30495|BOUILLOIRE ELECTRIQUE 0.9L 500 W|UNITE|1|14,99
+40814|CAFETIERE ELECTR 6 T 750 W|UNITE|1|13,99
+40869|TABLE DE CUISSON A INDUCTION 250 W|UNITE|1|34,22
+40791|CAFETIERE A DOSETTES SENSEO|UNITE|1|69,99
+30278|LAMPE DE CHEVET A PINCE POUR AMPOULE E27|UNITE|1|5,88
+40483|CASQUE STEREO AVEC PRISE JACK 3.5|UNITE|1|4,14
+40528|LECTEUR DVD VIDEO HDMI USB MP3 DIVX MUSE|UNITE|1|40,80
+40882|TONDEUSE FILAIRE|UNITE|1|14,99
+40541|RADIO CD/CR-R/CD-RW FM/MW AUX-IN JACK MUSE|UNITE|1|44,99
+#🛍️|Petit équipement et bureau
+30096|SAC CABAS|UNITE|1|1,22
+30165|CINTRE PLASTIQUE|UNITE|6|0,67
+40346|CRAYON A PAPIER GRAPHITE HB|UNITE|1|0,14
+30449|STYLO BILLE BLEU|UNITE|2|0,29
+30451|STYLO BILLE NOIR|UNITE|2|0,29
+30245|ENVELOPPES ADHESIVES 114 X 162|x25|1|0,75
+30154|CHEMISE SANS RABAT A ELASTIQUE|UNITE|1|1,39
+40357|DOUBLE DECIMETRE|UNITE|1|0,40
+30108|CAHIER DE 96 PAGES 17 X 22 CM SEYES|UNITE|1|0,59
+30176|CISEAUX A BOUT ROND D’ECOLIER 10.5 CM|UNITE|1|0,60
+40392|GOMME PLASTIQUE|UNITE|1|0,29
+40461|TAILLE CRAYON 2 USAGES|UNITE|1|0,99
+30187|COLLE STICK UHU|8,2 G|1|1,34
+30382|ROULEAU RUBAN ADHESIF X2|UNITE|1|1,99
+30041|BLOC CORRESP LIGNE GD FORMAT|UNITE|1|2,39
+#🍳|Accessoires de cuisine
+30303|PASSOIRE PLASTIQUE|UNITE|1|1,16
+40062|FAITOUT INOX + COUVERCLE Ø 20 CM|UNITE|1|13,99
+40084|FILTRE A PERMANENT POUR CAFE|UNITE|1|2,99
+30074|BOITES HERMETIQUES LOT DE 3|UNITE|1|2,69
+30212|CUILLERE A SOUPE|UNITE|1|0,35
+30198|COUTEAU A BOUT ROND|UNITE|1|1,75
+30201|CUILLERE A CAFE|UNITE|1|0,18
+30291|OUVRE BOITE PAPILLON|UNITE|1|1,49
+30085|BOL TRANSPARENT DURALEX|UNITE|1|2,29
+40153|POELE ALU ANTI ADH INDUCTION Ø 20 CM|UNITE|1|4,99
+40186|PRESSE AGRUMES AVEC BOL VERSEUR|UNITE|1|1,47
+40211|SPATULE EN BOIS 30 CM|UNITE|1|1,99
+30393|SALADIER PLASTIQUE Ø 25-30 CM|UNITE|1|1,06
+30256|FOURCHETTE|UNITE|1|0,35
+30143|CASSEROLE INOX TS FEUX INDUCTION Ø 18 CM|UNITE|1|6,99
+30039|ASSIETTE CREUSE TRANSPARENTE DURALEX|UNITE|1|0,79
+30473|VERRE TRANSPARENT|UNITE|1|1,00
+#🧽|Nécessaire de nettoyage
+40687|DESODORISANT TEXTILE SPRAY FEBREZE|500 ML|1|4,09
+40676|DESODORISANT A MECHE FLEURS|375 ML|1|1,55
+30531|EPONGES A RECURER|X4|1|1,75
+40712|GEL WC|750 ML|1|1,09
+30438|SERPILLIERE DOUBLE 60 x 100 CM|UNITE|1|1,26
+40723|PAIC CITRON|750 ML|1|1,99
+30586|NETTOYANT MENAGER MR PROPRE|1,3 L|1|3,49
+30609|ESSUIE TOUT|X4|2|2,45
+30529|EAU DE JAVEL 2,6 % FLACON|250 ML|1|1,49
+#🧺|Lessive et mercerie
+30542|LESSIVE MAIN POUDRE|450 G|1|1,09
+46068|ASSOUPLISSANT CONCENTRE SOUPLINE|29 LAV|1|8,23
+30564|LESSIVE LIQUIDE BIDON 1.98 L|1,98 L|1|2,09
+40608|BOBINE DE FIL A COUDRE BLANCHE|UNITE|1|0,49
+40596|AIGUILLES A COUDRE BOITE DISTRIBUTRICE|UNITE|1|0,56
+40619|BOBINE DE FIL A COUDRE NOIRE|UNITE|1|0,50
+#🧴|Hygiène corporelle
+30804|GEL DOUCHE AXE|250 ML|2|2,99
+31056|LABELLO SOIN LEVRES CLASSIC CARE|UNITE|1|2,05
+30768|DEODORANT BILLE UNISEX SAIRO|50 ML|2|1,25
+30677|COTON TIGES|X160|2|1,15
+30713|CREME HYDRATANTE TUBE NIVEA|100 ML|2|2,79
+42174|SAVON DOVE|100 G|2|1,16
+42152|LAIT DE TOILETTE DOUX MIXA BEBE|250 ML|2|2,92
+30917|SAVON DE MARSEILLE PERSAVON|100 G|2|0,39
+30837|LAIT DE TOILETTE BEBE|300 ML|1|1,08
+30757|DEODORANT STICK MENNEN|50 ML|2|4,19
+42117|GEL DOUCHE DOVE|250 ML|2|2,39
+#🪥|Hygiène dentaire
+30644|BAIN DE BOUCHE COLGATE CLASSIC PLAX|500 ML|1|4,75
+31023|CREME ADHESIVE POLIDENT|40 G|2|3,29
+30746|DENTIFRICE PROTECTION CARIE SIGNAL|75 ML|2|0,99
+42298|COMPRIMES POLIDENT|X36|1|1,86
+30655|BROSSE A DENT MEDIUM|UNITE|2|0,91
+30735|DENTIFRICE ANTITARTRE SIGNAL|75 ML|2|1,15
+30666|BROSSE A DENT SOUPLE CLASSIQUE AQUAFRESH|UNITE|2|2,09
+#🪒|Toilette, rasage et cheveux
+42037|GANT DE TOILETTE EPONGE 100 % COTON|UNITE|2|0,20
+42061|PINCE A EPILER|UNITE|1|3,75
+42048|LIMES A ONGLES x10|x10|2|0,48
+30859|MIROIR 18 X 24|UNITE|2|0,79
+30861|ETUI DE 10 MOUCHOIRS 3 PLIS|X15|2|1,05
+30688|COUPE ONGLES PETIT MODELE|UNITE|1|2,30
+30872|PAPIER HYGIENIQUE BLANC 2 PLIS X 6 ROULEAUX|UNITE|2|3,19
+30928|SERVIETTE DE TOILETTE EPONGE 50 X 90 CM|UNITE|2|1,10
+30906|LAMES MACH3 X 4 GILLETTE|UNITE|2|16,69
+30702|CREME A RASER NORMALE PALMOLIVE|100 ML|2|1,69
+31034|CREME DEPILATOIRE PEAU NORMALE VEET|200 ML|2|4,88
+30894|RASOIR MACH 3 GILLETTE|UNITE|2|9,25
+42254|MOUSSE A RASER PEAUX SENSIBLES GILLETTE|250 ML|2|2,75
+30883|RASOIR JETABLES 2 LAMES|x5|2|0,50
+30974|SHAMPOOING DOUX|500 ML|1|0,59
+42549|GEL CHEVEUX VIVELLE DOP|150 ML|1|4,49
+42527|BROSSE A CHEVEUX PLASTIQUE|UNITE|1|0,41
+30963|SHAMPOING ANTI-PELLICULAIRE DOP|400 ML|2|3,25
+#🩴|Vêture
+40927|TONG PISCINE POINTURE 39|UNITE|1|3,60
+40938|TONG PISCINE POINTURE 40|UNITE|1|3,60
+40949|TONG PISCINE POINTURE 41|UNITE|1|3,60
+40951|TONG PISCINE POINTURE 42|UNITE|1|3,60
+40962|TONG PISCINE POINTURE 43|UNITE|1|3,60
+40973|TONG PISCINE POINTURE 44|UNITE|1|3,60
+40984|TONG PISCINE POINTURE 45|UNITE|1|3,60
+40995|TONG PISCINE POINTURE 46|UNITE|1|3,60
+#🥕|Fruits et légumes
+47017|AIL|3 TETES|1|2,95
+47063|AVOCAT|PCE|1|1,29
+47108|CAROTTE|1 KG|1|1,99
+47187|CITRON|PCE|1|0,59
+47212|CLEMENTINE|1 KG|1|3,99
+47267|CRESSON|250 GR|1|4,48
+47256|ECHALOTE|250 GR|1|1,29
+47303|KIWI|PIECE|1|0,69
+47314|LAURIER|BOTTE|1|0,99
+47039|MYRTILLE|PCE|1|5,98
+47393|OIGNONS|1 KG|1|2,49
+47462|PERSIL FRAIS|BOTTE|1|0,99
+47119|POIVRON (COULEUR SELON DISPONIBILITE)|PIECE|1|1,29
+47542|POMME DE TERRE|2,5 KG|1|3,99
+47427|POMELOS|PCE|1|0,89
+47611|RAISIN|1 KG|1|7,00
+47041|THYM|PCE|1|0,99
+`;
+const MASC=(vb)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="sk" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#cd8458"/><stop offset=".55" stop-color="#a65d38"/><stop offset="1" stop-color="#6f3a21"/></radialGradient><linearGradient id="sh" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2e3888"/><stop offset="1" stop-color="#141945"/></linearGradient><linearGradient id="pt" x1="0" x2="1"><stop offset="0" stop-color="#232b63"/><stop offset="1" stop-color="#0e1238"/></linearGradient><linearGradient id="wd" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#46464c"/><stop offset=".5" stop-color="#1a1a1d"/><stop offset="1" stop-color="#070708"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<ellipse cx="100" cy="324" rx="66" ry="7" fill="#000" opacity=".25" filter="url(#bl)"/>
+<path d="M60 206h40l-1 92H64zM100 206h40l-4 92h-35z" fill="url(#pt)"/><path d="M100 212v84" stroke="#080b26" stroke-width="2"/><rect x="64" y="244" width="16" height="20" rx="3" fill="none" stroke="#3a4390" stroke-width="1.5"/><rect x="120" y="244" width="16" height="20" rx="3" fill="none" stroke="#3a4390" stroke-width="1.5"/>
+<path d="M58 296h44v18q0 10-10 10H62q-8 0-8-10z" fill="#141414"/><path d="M98 296h44l4 18q0 10-8 10h-30q-10 0-10-10z" fill="#141414"/><path d="M54 316h50M96 316h50" stroke="#555" stroke-width="3"/><path d="M62 300h30M108 300h30M62 306h30M108 306h30" stroke="#444" stroke-width="1.5"/>
+<path d="M44 130Q40 114 62 112l8 4-4 52-18 6z" fill="url(#sh)"/><path d="M26 140q-2-14 14-16l10 4-2 34-20 2z" fill="url(#sh)"/><path d="M29 164h22l-1 38q-1 12-10 12t-10-12z" fill="url(#sk)"/><circle cx="40" cy="216" r="10" fill="url(#sk)"/>
+<path d="M46 130Q46 112 72 112h56q26 0 26 18l2 84H44z" fill="url(#sh)"/><path d="M48 146h104v6H48z" fill="#2f6bff"/><path d="M48 146h104" stroke="#8fb0ff" stroke-width="1" opacity=".7"/><path d="M82 114l18 22 18-22" fill="#1a2058" stroke="#10143a" stroke-width="2"/><path d="M100 136v20" stroke="#10143a" stroke-width="2"/><circle cx="100" cy="142" r="1.5" fill="#99a"/>
+<path d="M60 160q6 14 0 30M140 160q-6 14 0 30" stroke="#0e1238" stroke-width="2" fill="none" opacity=".5"/>
+<text x="100" y="188" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="18" textLength="76" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#0a0d2c" stroke-width=".6">MOBUTU</text>
+<text x="58" y="132" font-family="Arial" font-size="4.2" fill="#dfe">ADMINISTRATION</text><text x="58" y="137" font-family="Arial" font-size="4.2" fill="#dfe">PÉNITENTIAIRE</text>
+<path d="M146 126l8 4v12l-8 4-8-4v-12z" fill="#fff" stroke="#2f6bff" stroke-width="2"/><path d="M146 131v10" stroke="#e5484d" stroke-width="3"/>
+<rect x="48" y="206" width="104" height="11" rx="3" fill="#0a0a0a"/><rect x="92" y="205" width="16" height="13" rx="2" fill="#b9bcc2"/><rect x="95" y="208" width="10" height="7" fill="#0a0a0a"/><rect x="54" y="214" width="16" height="22" rx="4" fill="#1b1b1e"/><rect x="130" y="214" width="16" height="22" rx="4" fill="#1b1b1e"/>
+<path d="M88 98h24v20q-12 8-24 0z" fill="url(#sk)"/><path d="M88 108q12 8 24 0v6q-12 8-24 0z" fill="#5d3019" opacity=".5"/>
+<ellipse cx="62" cy="72" rx="6" ry="10" fill="url(#sk)"/><ellipse cx="138" cy="72" rx="6" ry="10" fill="url(#sk)"/>
+<ellipse cx="100" cy="68" rx="38" ry="42" fill="url(#sk)"/><ellipse cx="86" cy="40" rx="18" ry="9" fill="#fff" opacity=".22"/>
+<rect x="65" y="55" width="30" height="22" rx="8" fill="#fff" stroke="#0b0b0b" stroke-width="4.5"/><rect x="105" y="55" width="30" height="22" rx="8" fill="#fff" stroke="#0b0b0b" stroke-width="4.5"/><path d="M95 62h10" stroke="#0b0b0b" stroke-width="4"/><path d="M65 60l-4-2M135 60l4-2" stroke="#0b0b0b" stroke-width="4"/>
+<circle cx="83" cy="67" r="6" fill="#1a0f0a"/><circle cx="117" cy="67" r="6" fill="#1a0f0a"/><circle cx="85" cy="65" r="1.8" fill="#fff"/><circle cx="119" cy="65" r="1.8" fill="#fff"/>
+<path d="M62 49l34 12M138 49l-34 12" stroke="#0b0b0b" stroke-width="7" stroke-linecap="round"/>
+<path d="M100 70q-6 12-2 16h8" stroke="#6f3a21" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M82 92q18-6 36 0q-4 6-18 5q-14 1-18-5z" fill="#0b0b0b"/><path d="M84 98q16 22 32 0q-4 14-16 16q-12-2-16-16z" fill="#0b0b0b"/><path d="M92 100q8 3 16 0" stroke="#a65d38" stroke-width="2" fill="none"/>
+<g transform="rotate(-16 172 216)"><path d="M156 76Q172 62 190 76L194 118Q192 142 184 152H160Q152 142 152 118Z" fill="url(#wd)"/><path d="M160 80Q172 70 186 80L189 116Q188 136 181 146H163Q157 136 157 118Z" fill="#111114" stroke="#f59e0b" stroke-width="1.8"/><g fill="#555"><rect x="166" y="90" width="12" height="3"/><rect x="166" y="97" width="12" height="3"/><rect x="166" y="104" width="12" height="3"/></g><text x="173" y="122" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4" fill="#f59e0b">HAND HELD</text><text x="173" y="127" text-anchor="middle" font-family="Arial" font-weight="700" font-size="3.6" fill="#f59e0b">METAL DETECTOR</text><circle cx="166" cy="137" r="2.4" fill="#06c167"/><circle cx="180" cy="137" r="2.4" fill="#e5484d"/><path d="M162 150h20l3 70q0 6-5 6h-16q-5 0-5-6z" fill="url(#wd)"/><g stroke="#000" stroke-width="1.6" opacity=".7"><path d="M174 160h6M174 170h6M174 180h6"/></g><rect x="160" y="222" width="24" height="9" rx="3" fill="#0c0c0e"/><path d="M182 230q22 6 14-26" stroke="#161616" stroke-width="3.5" fill="none"/></g>
+<path d="M162 200q10-8 22 0l-2 20q-10 6-20 0z" fill="url(#sk)"/><path d="M164 207h18M164 212h18" stroke="#6f3a21" stroke-width="1.2"/><path d="M148 164h22l-2 40h-18z" fill="url(#sk)"/><path d="M144 124q14-14 30 4l-2 40h-26z" fill="url(#sh)"/><path d="M146 166h26" stroke="#0e1238" stroke-width="2"/></svg>`;
+const cats=[],items=[];
+D.trim().split('\n').forEach(l=>{if(l[0]=='#'){const[e,n]=l.slice(1).split('|');cats.push({e,n});return}
+const[c,n,k,m,p]=l.split('|');items.push({c,n,k,m:+m,p:parseFloat(p.replace(',','.')),g:cats.length-1})});
+const byC={};items.forEach(i=>byC[i.c]=i);
+let S={q:{},f:{},l:[]};try{Object.assign(S,JSON.parse(localStorage.getItem('cec2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('cec2',JSON.stringify(S))}catch(e){}};
+let view='home',ray=-1,term='',sheet='';
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ico={cat:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',cod:'<path d="M4 6h12M4 12h12M4 18h8M18 15v6M15 18h6"/>',bon:'<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M8 12h8"/>',lis:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 8v4l3 2"/>',pan:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>'};
+const tabs=[['cat','Catalogue'],['cod','Codes'],['bon','Mon bon'],['lis','Mes listes'],['pan','Panier']];
+const lines=()=>items.filter(i=>S.q[i.c]);
+const tot=()=>lines().reduce((a,i)=>({n:a.n+S.q[i.c],s:a.s+S.q[i.c]*i.p}),{n:0,s:0});
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+const step=i=>{const n=S.q[i.c]||0;return `<div class="st"><button data-a="-" data-c="${i.c}" ${n?'':'disabled'} aria-label="Retirer">−</button><b>${n}</b><button class="p" data-a="+" data-c="${i.c}" ${n>=i.m?'disabled':''} aria-label="Ajouter">+</button></div>`};
+const row=(i,h)=>`<div class="row${S.q[i.c]?' sel':''}"><div class="inf"><div class="nm">${esc(i.n)}</div><div class="mt">${i.c} · ${esc(i.k)} · max ${i.m}</div><div class="pr">${eur(i.p)}</div></div>${h?`<button class="hb${S.f[i.c]?' on':''}" data-a="fav" data-c="${i.c}" aria-label="Favori">♥</button>`:''}${step(i)}</div>`;
+function home(){const fc=Object.keys(S.f).length;
+return `<section class="hero"><div><h1>FAIS TA<br>LISTE !</h1><p>Il te restera qu’à copier les codes et quantités sur ton bon.</p><button class="pill" data-a="rayons">Explorer les rayons →</button></div>${MASC('20 30 190 300')}</section>
+<div class="lab">[ Catalogue Chauconin ]</div><p class="sub">${items.length} références · sans compte · sauvegarde automatique</p>
+<div class="lab" id="rayons">[ Choisissez un rayon ]</div><h2>Par quoi on commence ?</h2><p class="sub">Une entrée claire par rayon, puis seulement les produits utiles.</p>
+<div class="grid"><button class="card k" data-a="ray" data-r="-1"><div class="im">🛒</div><b>Tous les produits</b><small>${items.length} produits</small><em>Tout le catalogue</em></button>
+<button class="card" data-a="ray" data-r="-2"><div class="im">♥</div><b>Favoris</b><small>${fc} produit${fc>1?'s':''}</small><em>Votre sélection</em></button>
+${cats.map((c,j)=>`<button class="card" data-a="ray" data-r="${j}"><div class="im">${c.e}</div><b>${c.n}</b><small>${items.filter(i=>i.g==j).length} produits</small><em>Voir le rayon</em></button>`).join('')}</div>`}
+function rayon(){const t=norm(term);
+const L=items.filter(i=>(t?true:ray==-1||(ray==-2?S.f[i.c]:i.g==ray))&&(!t||norm(i.n).includes(t)||i.c.includes(t)));
+const ti=t?'Résultats':ray==-1?'Tous les produits.':ray==-2?'Favoris.':cats[ray].n+'.';
+return `<button class="back" data-a="home">← Retour au catalogue</button><h2>${ti}</h2>${L.length?L.map(i=>row(i,1)).join(''):'<div class="empty">Aucun produit.</div>'}`}
+function bon(){const l=lines(),t=tot();
+return `<div class="lab">[ Mon bon ]</div><h2>Ton bon.</h2><p class="sub">Recopie ces codes et quantités sur ton bon papier.</p>`+(l.length?`<div class="code"><pre id="txt">${l.map(i=>i.c+' x'+S.q[i.c]).join('\n')}</pre><button data-a="copy" aria-label="Copier"><svg class="ic" viewBox="0 0 24 24">${'<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2"/>'}</svg></button></div><div class="tot"><span>${t.n} article${t.n>1?'s':''}</span><b>${eur(t.s)}</b></div><div class="acts"><button class="btn" data-a="home">Modifier</button><button class="btn g" data-a="savel">Enregistrer la liste</button></div><h2 style="font-size:22px;margin-top:22px">Vérification</h2>${l.map(i=>`<div class="row"><div class="inf"><div class="nm">${esc(i.n)}</div><div class="mt">${i.c} · ${eur(i.p)} l’unité</div></div><b>x${S.q[i.c]}</b></div>`).join('')}`:'<div class="empty">Ton panier est vide.<br><br><button class="btn g" data-a="home">Ouvrir le catalogue</button></div>')}
+function listes(){return `<div class="lab">[ Votre suivi local ]</div><h2>Mes listes.</h2><p class="sub">Retrouvez, copiez ou réutilisez vos précédentes sélections.</p>`+(S.l.length?S.l.map((x,j)=>{const n=Object.values(x.q).reduce((a,b)=>a+b,0),s=Object.entries(x.q).reduce((a,[c,v])=>a+(byC[c]?byC[c].p*v:0),0);
+return `<div class="row"><div class="inf"><div class="nm">${esc(x.n)}</div><div class="mt">${n} article${n>1?'s':''} · ${eur(s)}</div></div><button class="btn g" data-a="reuse" data-j="${j}">Réutiliser</button><button class="btn" data-a="del" data-j="${j}" aria-label="Supprimer">✕</button></div>`}).join(''):'<div class="empty">Aucune liste enregistrée.<br>Enregistre ton bon depuis « Mon bon ».</div>')}
+function pane(){if(sheet=='cod')return `<div class="ph"><div><div class="lab" style="margin:0">[ Gagner du temps ]</div><h2>Saisie par codes</h2></div><button class="x" data-a="close" aria-label="Fermer">✕</button></div><div class="pb"><p class="sub">Un produit par ligne, avec sa quantité si besoin. Les quantités seront automatiquement limitées au maximum autorisé.</p><div class="code"><pre>11424 x6\n10497 x2\n20268 x1</pre></div><b>Collez ou saisissez votre liste</b><br><br><textarea id="ta" placeholder="Ex. 11424 x6, 10497 x2…"></textarea></div><div class="acts"><button class="btn" data-a="close">Annuler</button><button class="btn g" data-a="addc">Ajouter au panier</button></div>`;
+const l=lines(),t=tot();
+return `<div class="ph"><div><div class="lab" style="margin:0;color:var(--mute)">Votre sélection</div><h2>Mon panier <span class="bd" style="position:static;font-size:16px;padding:3px 10px">${t.n}</span></h2></div><button class="x" data-a="close" aria-label="Fermer">✕</button></div><div class="pb">${l.length?l.map(i=>row(i,0)).join(''):'<div class="empty"><div style="font-size:40px">🛍️</div><p>Votre panier est vide</p>Ajoutez vos produits. Votre sélection est conservée automatiquement sur cet appareil.</div>'}</div><div class="tot"><span>${t.n} article${t.n>1?'s':''}</span><b>${eur(t.s)}</b></div><button class="btn g" data-a="verif" ${l.length?'':'disabled'}>Vérifier ma liste →</button><p class="note">Aucun paiement · un bon à remettre</p>`}
+function render(){const v=term||view=='rayon'?'rayon':view;
+$('#sr').style.display=v=='home'||v=='rayon'?'':'none';
+$('#app').innerHTML=v=='home'?home():v=='rayon'?rayon():v=='bon'?bon():listes();
+const n=tot().n;$('#nav').innerHTML=tabs.map(([k,l])=>`<button data-a="tab" data-t="${k}" class="${(k=='cat'&&(v=='home'||v=='rayon'))||(k=='bon'&&v=='bon')||(k=='lis'&&v=='listes')?'on':''}"><svg viewBox="0 0 24 24">${ico[k]}</svg>${l}${k=='pan'&&n?`<span class="bd">${n}</span>`:''}</button>`).join('');
+$('#mini').innerHTML=MASC('44 26 112 112');
+$('#sheet').classList.toggle('open',!!sheet);if(sheet)$('#pane').innerHTML=pane()}
+function chg(c,d){const i=byC[c],n=Math.max(0,Math.min(i.m,(S.q[c]||0)+d));n?S.q[c]=n:delete S.q[c];save()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=b.dataset.c;
+if(a=='+'||a=='-'){const y=scrollY;chg(c,a=='+'?1:-1);render();scrollTo(0,y);return}
+if(a=='fav'){S.f[c]?delete S.f[c]:S.f[c]=1;save();const y=scrollY;render();scrollTo(0,y);return}
+if(a=='ray'){ray=+b.dataset.r;view='rayon';scrollTo(0,0)}
+else if(a=='home'){view='home';ray=-1;term='';$('#q').value='';scrollTo(0,0)}
+else if(a=='rayons'){$('#rayons').scrollIntoView({behavior:'smooth'});return}
+else if(a=='tab'){const t=b.dataset.t;if(t=='cod')sheet='cod';else if(t=='pan')sheet='pan';else{view=t=='cat'?'home':t=='bon'?'bon':'listes';if(t=='cat'){term='';$('#q').value=''}scrollTo(0,0)}}
+else if(a=='close')sheet='';
+else if(a=='verif'){sheet='';view='bon';scrollTo(0,0)}
+else if(a=='addc'){const txt=$('#ta').value,ok=[],bad=[];let m;const re=/(\d{5})\s*(?:[xX×]\s*(\d+))?/g;
+while((m=re.exec(txt))){const i=byC[m[1]];if(!i){bad.push(m[1]);continue}S.q[i.c]=Math.min(i.m,(S.q[i.c]||0)+(+m[2]||1));ok.push(i.c)}
+save();sheet=ok.length?'pan':'cod';render();toast(ok.length?ok.length+' produit(s) ajouté(s)'+(bad.length?' · inconnus : '+bad.join(', '):''):bad.length?'Codes inconnus : '+bad.join(', '):'Aucun code reconnu');return}
+else if(a=='copy'){const t=$('#txt').textContent;try{navigator.clipboard.writeText(t).then(()=>toast('Codes copiés'),()=>toast('Copie impossible'))}catch(x){toast('Copie impossible')}return}
+else if(a=='savel'){const d=new Date();S.l.unshift({n:'Liste du '+d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),q:{...S.q}});S.l=S.l.slice(0,20);save();toast('Liste enregistrée');return}
+else if(a=='reuse'){S.q={...S.l[+b.dataset.j].q};save();sheet='pan'}
+else if(a=='del'){S.l.splice(+b.dataset.j,1);save()}
+render()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id=='sheet'){sheet='';render()}});
+$('#q').addEventListener('input',e=>{term=e.target.value;if(!term){view='home'}render()});
+render();
+</script>
+</body>
+</html>
